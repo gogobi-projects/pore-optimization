@@ -6,7 +6,7 @@ This is a separate study from [the optical wear experiments](https://github.com/
 
 ## Experimental validation plan
 
-Start with the [lab protocol](LAB_PROTOCOL.md) and [blank 27-coupon run sheet](pilot_blank.csv). The first session checks whether a narrow opening in silica on conductive glass gives a detectable electrochemical signal. No laboratory measurements have been collected. Use the [directional stress study](LOADING.md) to design the subsequent architecture comparison.
+Start with the [lab protocol](LAB_PROTOCOL.md) and [blank 27-coupon run sheet](pilot_blank.csv). Use the [slot-current model and noise worksheet](SENSITIVITY.md) to qualify the readout. The first session checks whether a narrow opening in silica on conductive glass gives a detectable electrochemical signal. No laboratory measurements have been collected. Use the [directional stress study](LOADING.md) to design the subsequent architecture comparison.
 
 ## Groove depth and thin walls
 

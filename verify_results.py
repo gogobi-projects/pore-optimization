@@ -75,3 +75,12 @@ blank=read('pilot_blank')
 assert len(blank)==27 and blank.code.nunique()==27 and blank.iloc[:,5:].isna().all().all()
 assert blank.groupby('block').role.nunique().eq(9).all()
 print('Loading and blank laboratory plan checks passed.')
+cal=read('noise_blank')
+assert len(cal)==6 and cal.pair.nunique()==6 and cal.iloc[:,1:].isna().all().all()
+slots=read('slot')
+assert len(slots)==42
+recess=slots.query('depth_um==0.15 and D_um2_s==780 and domain_um==1800').pivot(index='width_um',columns='level',values='slot_nA')
+assert len(recess)==6 and recess[2].is_monotonic_increasing
+assert (recess[1]/recess[2]-1).abs().max()<.0075
+assert 14<recess.loc[1,2]<15
+print('Calibration sheet and strip-current checks passed.')

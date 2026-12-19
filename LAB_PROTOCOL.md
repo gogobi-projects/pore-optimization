@@ -1,6 +1,6 @@
 # Lab notebook • Scratch depth and access through silica on glass
 
-**Status — proposed pilot, revision 1.** No samples have been made or tested here. Save a dated copy before starting. The [blank run sheet](pilot_blank.csv) contains assignments only. Record operator, facility, experiment date, specimen source, methods revision and raw-data directory in the run log.
+**Status — proposed pilot, revision 2.** No samples have been made or tested here. Save a dated copy before starting. The [blank run sheet](pilot_blank.csv) contains assignments only. Record operator, facility, experiment date, specimen source, methods revision and raw-data directory in the run log.
 
 ## Decision to make
 
@@ -25,6 +25,10 @@ Instrument availability, training, fabrication capability and booking have not b
 5. Test the detector with dense silica and a known opening exposing ITO. Prefer a patterned slot matching the length and approximate width of a measured track, prepared by the facility. Inspect the exposed ITO and measure slot area. A whole bare electrode alone cannot establish sensitivity to a narrow track. If even the matched opening is undetectable, shrink the wetted area or use a localized electrochemical cell and repeat qualification. If the intact porous reference responds like bare ITO, it has little dynamic range for a scratch assay. Seek a less permeable film.
 
 **Stop here if the controls cannot be separated.** Do not order custom architectures until the method works. A matched window is still a much larger opening than a single nanoscopic path. A negative assay cannot exclude isolated channels.
+
+## Stage 0B — verify control separation
+
+Follow the [sensitivity study and calibration instructions](SENSITIVITY.md) before allocating the full pilot. Use the [six-pair worksheet](noise_blank.csv) for 12 additional measurements on fresh sites, with a new mounting each time. The proposed 1 µm exposed slot could give less than 0.5% of the bare current. Establish a measured floor for paired differences and check a slot matching the target. The 5% background limit below only screens gross leakage.
 
 ## Stage 1 — 27 independent coupons
 
@@ -68,7 +72,7 @@ python pilot.py /path/to/completed.csv /path/to/scored.csv
 
 The script requires a complete 27-row pilot. For incomplete blocks preserve the raw file, report missing observations and repeat the failed block separately. The score is the probe-minus-electrolyte current per wetted area divided by the mean of the two bare controls in that block. Report normalized response and the difference from sham. This is a transport signal, not a fraction of wetted pores. A diffusion field around a small opening need not scale with area.
 
-Provisional block checks require bare-control drift at most 15% of their mean, absolute dense-film response at most 5% of the reference, a matched window above dense, intact and sham controls, and technical checks passed throughout. Review control separation relative to current noise manually. Treat unresolved separation as inconclusive even if the automated screen passes.
+Provisional block checks require bare-control drift at most 15% of their mean, absolute dense-film response at most 5% of the reference, a matched window above dense, intact and sham controls, and technical checks passed throughout. Run the [paired separation check](SENSITIVITY.md) with sensitivity.py and review the traces manually. Treat unresolved separation as inconclusive even if the automated screen passes.
 
 Plot each block's sham-adjusted response versus **measured** depth divided by local thickness. Mark breakthrough, cracks and delamination separately. Show individual points and block differences. With three blocks this is a pilot for variance and detection limits. Do not claim a universal critical depth. A rising signal restricted to exposed ITO supports direct breakthrough. A reproducible rise before verified exposure motivates cross-sectional imaging to find cracks or connected cavities. Repeat with independently prepared films before drawing mechanistic conclusions.
 
