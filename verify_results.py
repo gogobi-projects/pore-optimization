@@ -65,3 +65,13 @@ for base in [30,40]:
     saved=cuts[cuts.base==base].set_index(['kind','seed'])['first']
     np.testing.assert_allclose(first,saved.loc[first.index])
 print('Groove archive checks passed.')
+sweep=read('loading')
+assert len(sweep)==405 and not sweep.duplicated(['kind','grid','ratio','degrees']).any()
+np.testing.assert_allclose(sweep.normal_scale*sweep.p99,1)
+for angle,leader in [(0,'fcc'),(45,'rounded')]:
+    subset=sweep[(sweep.ratio==.6)&(sweep.degrees==angle)]
+    assert subset.pivot(index='grid',columns='kind',values='p99').idxmin(axis=1).eq(leader).all()
+blank=read('pilot_blank')
+assert len(blank)==27 and blank.code.nunique()==27 and blank.iloc[:,5:].isna().all().all()
+assert blank.groupby('block').role.nunique().eq(9).all()
+print('Loading and blank laboratory plan checks passed.')

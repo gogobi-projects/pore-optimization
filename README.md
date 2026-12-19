@@ -4,6 +4,10 @@ Can changing the arrangement of silica at fixed air fraction raise the stiffness
 
 This is a separate study from [the optical wear experiments](https://github.com/gogobi-projects/solar-cooling/tree/f3aa16c846062e6042438c88f33fd539f91758b0). Those simulations prescribed the damage. Here the first step is to quantify what the material structure changes mechanically.
 
+## Experimental validation plan
+
+Start with the [lab protocol](LAB_PROTOCOL.md) and [blank 27-coupon run sheet](pilot_blank.csv). The first session checks whether a narrow opening in silica on conductive glass gives a detectable electrochemical signal. No laboratory measurements have been collected. Use the [directional stress study](LOADING.md) to design the subsequent architecture comparison.
+
 ## Groove depth and thin walls
 
 With intermediate wall checks, the median shallowest groove connecting the surface to glass was 67% of film thickness for rounded cavities and 44% for FCC spheres on the finer grid. [Groove results and limitations](GROOVE.md) cover eight films per geometry. The grooves are prescribed, so this measures geometric vulnerability only.
