@@ -42,3 +42,13 @@ stats=bench.query('grid==64').groupby(['kind','rms']).agg(access=('access','mean
 pd.testing.assert_frame_equal(stats.reset_index(),read('benchmark_summary'))
 assert len(read('benchmark'))==12 and len(read('benchmark_bias'))==3
 print('Matched-pore data checks passed.')
+local=read('stress')
+assert len(local)==54 and (local.p95<=local.p99).all() and (local.p99<=local.p999).all()
+for load,kind in [('compression','rounded'),('combined','rounded'),('shear','fcc')]:
+    table=local[local.load==load].pivot(index='grid',columns='kind',values='p99')
+    assert table.idxmin(axis=1).eq(kind).all()
+paired=read('paired_size')
+assert paired.trials.eq(8).all() and len(paired)==10
+assert paired[paired.kind=='rounded'].paths.tolist()==[7,1]
+assert not read('wall').path.any() and not read('registration').path.any()
+print('Local stress and sampling checks passed.')

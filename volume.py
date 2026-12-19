@@ -32,7 +32,7 @@ def element(elastic):
         F += B.T@mat/8
     return K,F,mat
 
-def effective(field,elastic):
+def effective(field,elastic,local=False):
     d = 3 if elastic else 1
     shape = np.array(field.shape)
     coords = np.indices(shape+1).reshape(3,-1).T
@@ -47,6 +47,7 @@ def effective(field,elastic):
     rhs = np.zeros((A.shape[0],len(mat)))
     np.add.at(rhs,ids,w[:,None,None]*F)
     C = np.zeros_like(mat)
+    if local: correction=np.zeros_like(rhs)
     # Odd components vanish on both mirror planes. Others have natural conditions.
     groups = [[0,1,2],[3],[4],[5]] if elastic else [[0],[1],[2]]
     for group in groups:
@@ -56,9 +57,19 @@ def effective(field,elastic):
         free = ~fixed.ravel() & (A.diagonal()>0)
         f = rhs[free][:,group]
         u = splu(A[free][:,free]).solve(f)
+        if local: correction[np.ix_(free,group)]=-u
         C[np.ix_(group,group)] = mat[np.ix_(group,group)]*field.mean()-f.T@u/field.size
     np.testing.assert_allclose(C,C.T,atol=1e-8)
     assert np.linalg.eigvalsh(C).min()>0
+    if local:
+        assert elastic
+        gradients=np.zeros((6,24))
+        for i in range(3):
+            j=(i+1)%3
+            gradients[i,i::3]=(2*corners[:,i]-1)/4
+            gradients[3+i,i::3]=(2*corners[:,j]-1)/4
+            gradients[3+i,j::3]=(2*corners[:,i]-1)/4
+        return C,w[:,None,None]*(D@(np.eye(6)+gradients@correction[ids]))
     return C
 
 def pore(kind,n,fraction=.65):
