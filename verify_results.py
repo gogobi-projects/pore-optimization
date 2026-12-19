@@ -35,3 +35,10 @@ with np.load(root/'access_depth.npz',allow_pickle=False) as profiles:
     access=read('access')
     np.testing.assert_allclose([profiles[str(i)].mean() for i in access.index],access.water_volume)
 print('Passed Python syntax, local links, disorder, holdout, equal silica, pinhole and depth archive checks.')
+bench=read('benchmark_access')
+assert len(bench)==288 and not bench.duplicated(['grid','kind','seed','rms']).any()
+assert (bench.path==(bench.glass>0)).all()
+stats=bench.query('grid==64').groupby(['kind','rms']).agg(access=('access','mean'),changed=('changed','mean'),paths=('path','sum'))
+pd.testing.assert_frame_equal(stats.reset_index(),read('benchmark_summary'))
+assert len(read('benchmark'))==12 and len(read('benchmark_bias'))==3
+print('Matched-pore data checks passed.')

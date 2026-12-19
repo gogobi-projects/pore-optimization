@@ -71,7 +71,14 @@ def pore(kind,n,fraction=.65):
         score = score[:,:,None]
     else:
         x,y,z = (np.indices((n//2,)*3)+.5)/n
-        if kind=='cross':
+        if kind=='fcc':
+            score=np.minimum.reduce([x*x+y*y+z*z,
+                x*x+(.5-y)**2+(.5-z)**2,
+                (.5-x)**2+y*y+(.5-z)**2,
+                (.5-x)**2+(.5-y)**2+z*z])
+        elif kind=='rounded':
+            score=x**4+y**4+z**4
+        elif kind=='cross':
             score = np.minimum.reduce([x*x+y*y,y*y+z*z,z*z+x*x])
         elif kind in ('sheet','iwp','neovius'):
             a,b,c = [np.cos(2*np.pi*r) for r in (x,y,z)]

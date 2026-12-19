@@ -15,8 +15,8 @@ def full_periodic(field,elastic):
     keep = np.flatnonzero(A.diagonal()>0)[d:]
     return D*w.sum()/field.size-b[keep].T@splu(A[keep][:,keep]).solve(b[keep])/field.size
 
-for kind in ['cross','primitive','sheet','neovius','iwp']:
-    mask = pore(kind,12)
+for kind in ['cross','primitive','sheet','neovius','iwp','fcc','rounded']:
+    mask = pore(kind,12,.60 if kind in ('fcc','rounded') else .65)
     for elastic in [True,False]:
         a = np.where(mask,0.,1.) if elastic else np.where(mask,1.,1.46**2)
         b = a

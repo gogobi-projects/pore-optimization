@@ -4,7 +4,13 @@ Can changing the arrangement of silica at fixed air fraction raise the stiffness
 
 This is a separate study from [the optical wear experiments](https://github.com/gogobi-projects/solar-cooling/tree/f3aa16c846062e6042438c88f33fd539f91758b0). Those simulations prescribed the damage. Here the first step is to quantify what the material structure changes mechanically.
 
-## Main result
+## Matched pore comparison
+
+At 60% nominal porosity, two simpler closed-pore structures outperformed Neovius in minimum stiffness and limited geometric access under matched wall variations. Rounded cubic cavities gave the highest through-thickness stiffness of the three. [Read the benchmark and its limitations](BENCHMARK.md).
+
+![Matched structure comparison](benchmark.png)
+
+## Neovius porosity study
 
 At the highest disorder level tested across all three porosities, a connected path from the film surface to the glass appeared in 23 of 24 simulated Neovius films at 65% porosity, 3 of 24 at 62.5%, and 0 of 24 at 60%. More extreme variations opened paths even at 60%. These are geometric simulations. Physical water uptake, wear resistance and field lifetime remain unverified.
 
