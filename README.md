@@ -4,6 +4,10 @@ Can changing the arrangement of silica at fixed air fraction raise the stiffness
 
 This is a separate study from [the optical wear experiments](https://github.com/gogobi-projects/solar-cooling/tree/f3aa16c846062e6042438c88f33fd539f91758b0). Those simulations prescribed the damage. Here the first step is to quantify what the material structure changes mechanically.
 
+## Groove depth and thin walls
+
+With intermediate wall checks, the median shallowest groove connecting the surface to glass was 67% of film thickness for rounded cavities and 44% for FCC spheres on the finer grid. [Groove results and limitations](GROOVE.md) cover eight films per geometry. The grooves are prescribed, so this measures geometric vulnerability only.
+
 ## Matched cavity size and stress
 
 Rounded cubes gave lower local tensile stress under compression, while FCC spheres performed better under shear. The predicted paths through thin walls changed with grid placement. [See the paired experiments and wall checks](MATCHED.md) before interpreting the earlier moisture ranking.

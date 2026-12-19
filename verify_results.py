@@ -52,3 +52,16 @@ assert paired.trials.eq(8).all() and len(paired)==10
 assert paired[paired.kind=='rounded'].paths.tolist()==[7,1]
 assert not read('wall').path.any() and not read('registration').path.any()
 print('Local stress and sampling checks passed.')
+cuts=read('groove_summary')
+assert len(cuts)==48 and not cuts.duplicated(['base','kind','seed']).any()
+assert (cuts.at_half<=cuts.at_three_quarters).all()
+fine=cuts.query('base==40').pivot(index='seed',columns='kind',values='first')
+assert (fine['rounded']>fine.fcc).sum()==7 and (fine.neovius==0).sum()==4
+np.testing.assert_allclose(fine.median()[['rounded','fcc','neovius']],[161.5/240,106.5/240,2.5/240])
+for base in [30,40]:
+    raw=read(f'groove_{base}').query('sub==4')
+    assert len(raw)==24*16*base
+    first=raw.groupby(['kind','seed']).depth.min()/(6*base)
+    saved=cuts[cuts.base==base].set_index(['kind','seed'])['first']
+    np.testing.assert_allclose(first,saved.loc[first.index])
+print('Groove archive checks passed.')
